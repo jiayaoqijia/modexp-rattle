@@ -1,0 +1,15 @@
+{
+  "name": "modexp-rattle",
+  "owner": {
+    "name": "jiayaoqijia",
+    "url": "https://github.com/jiayaoqijia"
+  },
+  "description": "Use modexp-rattle, proved modular exponentiation for Rattle: powers of big-endian numbers of any length, modulo any number.",
+  "plugins": [
+    {
+      "name": "modexp-rattle",
+      "source": "./",
+      "description": "Use modexp-rattle, proved modular exponentiation for Rattle: powers of big-endian numbers of any length, modulo any number."
+    }
+  ]
+}

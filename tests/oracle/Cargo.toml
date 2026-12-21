@@ -1,0 +1,11 @@
+# Writes cases for the vector test, with the answers that two Rust crates give.
+[package]
+name = "oracle"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+publish = false
+
+[dependencies]
+aurora-engine-modexp = "=1.3.0"
+num-bigint = "=0.4.6"

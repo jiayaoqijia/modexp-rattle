@@ -1,0 +1,5 @@
+-- Copyright 2026 The modexp-rattle Authors
+-- SPDX-License-Identifier: GPL-3.0-only
+
+-- What proofs need to know of numbers in bytes
+pub mod Bytes

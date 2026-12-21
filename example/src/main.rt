@@ -1,0 +1,37 @@
+// Copyright 2026 The modexp-rattle Authors
+// SPDX-License-Identifier: GPL-3.0-only
+
+//! The step of checking an RSA signature that raises it to the public exponent.
+
+#![targets("x86_64-linux")]
+
+use modexp::modexp;
+
+ghost { from Rattle.modexp.specs use modexp };
+
+/// Whether a signature to the power of the public exponent is this message, modulo the key's modulus. A real check also
+/// has to look at the padding of the message.
+#[total]
+pub fn opens(signature: &[u8], exponent: &[u8], modulus: &[u8], message: &[u8]) -> bool
+    ensures yes { result ≡ true → modexp signature.now exponent.now modulus.now ≡ message.now }
+    ensures no { result ≡ false → modexp signature.now exponent.now modulus.now ≢ message.now }
+{
+    modexp(signature, exponent, modulus).as_slice() == message
+}
+
+#[unconfined]
+fn main() {
+    // 3 ^ 200 modulo 1000 is 1, and the result has as many bytes as the modulus.
+    assert!(modexp(&[3], &[200], &[3, 232]) == [0, 1]);
+
+    // A modulus of 0 gives zeros. An empty exponent is 0, and then the result is 1.
+    assert!(modexp(&[3], &[200], &[0, 0, 0]) == [0, 0, 0]);
+    assert!(modexp(&[3], &[], &[3, 232]) == [0, 1]);
+    assert!(modexp(&[3], &[200], &[]) == []);
+
+    // The key of a well known example: 3233 = 61 * 53, and 17
+    let (exponent, modulus) = ([17], [0x0c, 0xa1]);
+    let signature = modexp(&[0, 65], &[0x0a, 0xc1], &modulus);
+    println!("{:?} {}", signature, opens(&signature, &exponent, &modulus, &[0, 65]));
+    println!("{:?} {}", signature, opens(&signature, &exponent, &modulus, &[0, 66]));
+}
